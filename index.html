@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTIMATE AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f8fafc}
+.app{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#111827;padding:22px;border-left:1px solid #273449}
+.logo{font-size:24px;font-weight:bold;color:#60a5fa;margin-bottom:35px}
+.nav button{width:100%;padding:13px;margin:5px 0;text-align:right;border:0;border-radius:9px;background:transparent;color:#cbd5e1;cursor:pointer;font-size:15px}
+.nav button:hover,.nav button.active{background:#263449;color:white}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{padding:20px 28px;border-bottom:1px solid #273449;display:flex;justify-content:space-between}
+.status{color:#86efac;font-size:13px}
+.welcome{text-align:center;margin:auto;padding:30px}
+.welcome h1{font-size:38px}
+.welcome p{color:#94a3b8}
+.chat{width:min(850px,95%);margin:auto;flex:1;padding:25px 0;overflow-y:auto}
+.message{padding:15px 18px;margin:12px 0;border-radius:14px;line-height:1.7;white-space:pre-wrap}
+.user{background:#1d4ed8;margin-right:15%;margin-left:0}
+.bot{background:#1e293b;margin-left:10%;margin-right:0}
+.composer{width:min(850px,95%);margin:15px auto 25px;display:flex;gap:10px}
+.composer input{flex:1;min-width:0;padding:17px;border-radius:12px;border:1px solid #334155;background:#172033;color:white;font-size:16px}
+.composer button{background:#2563eb;color:white;border:0;border-radius:12px;padding:0 25px;cursor:pointer;font-weight:bold}
+.composer button:hover{background:#1d4ed8}
+@media(max-width:650px){.sidebar{width:70px;padding:10px}.logo{font-size:12px}.nav button{font-size:0;text-align:center}.nav button:first-letter{font-size:18px}.top{padding:15px}.welcome h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo">ULTIMATE AI</div>
+<div class="nav">
+<button class="active" onclick="setMode('צ׳אט חכם')">💬 צ׳אט חכם</button>
+<button onclick="setMode('מחקר')">🌐 מחקר</button>
+<button onclick="setMode('תכנות')">💻 תכנות</button>
+<button onclick="setMode('יצירת תמונות')">🎨 תמונות</button>
+<button onclick="setMode('יצירת וידאו')">🎬 וידאו</button>
+<button onclick="setMode('ניתוח קבצים')">📁 קבצים</button>
+<button onclick="setMode('למידה')">🎓 למידה</button>
+</div>
+</aside>
+<main class="main">
+<header class="top">
+<strong id="modeTitle">צ׳אט חכם</strong>
+<span class="status">● מערכת מקומית פעילה</span>
+</header>
+<section class="welcome" id="welcome">
+<h1>ברוכים הבאים ל-ULTIMATE AI</h1>
+<p>מערכת אחת. תחומי ידע רבים. אפשרויות בלתי מוגבלות.</p>
+</section>
+<div class="chat" id="chat"></div>
+<form class="composer" id="form">
+<input id="input" placeholder="כתוב הודעה ל-ULTIMATE AI..." autocomplete="off" required>
+<button type="submit">שליחה ↑</button>
+</form>
+</main>
+</div>
+<script>
+const chat=document.getElementById('chat');
+const form=document.getElementById('form');
+const input=document.getElementById('input');
+let mode='צ׳אט חכם';
+
+function setMode(name){
+ mode=name;
+ document.getElementById('modeTitle').textContent=name;
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ event.currentTarget.classList.add('active');
+ input.placeholder='כתוב הודעה בנושא '+name+'...';
+}
+function addMessage(text,type){
+ const div=document.createElement('div');
+ div.className='message '+type;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+function localAnswer(q){
+ const s=q.toLowerCase();
+ if(s.includes('שלום')||s.includes('היי'))return 'שלום! ברוך הבא ל-ULTIMATE AI. במה אוכל לעזור לך?';
+ if(s.includes('מי אתה'))return 'אני ULTIMATE AI, מערכת עוזרת דיגיטלית שנמצאת בתהליך פיתוח.';
+ if(s.includes('javascript')||s.includes('ג׳אווה'))return 'JavaScript היא שפת תכנות שמאפשרת להוסיף לאתרים פעולות, אינטראקטיביות ולוגיקה.';
+ if(s.includes('html'))return 'HTML היא שפת סימון המשמשת לבניית המבנה של דפי אינטרנט.';
+ if(s.includes('מה השעה'))return 'אפשר לבדוק את השעה המקומית במכשיר שלך.';
+ return 'קיבלתי את השאלה שלך בנושא '+mode+'. כרגע פועל מנוע מקומי ראשוני בלבד. כדי לספק תשובות AI מתקדמות נצטרך לחבר מודל אמיתי. לא אציג תשובה מומצאת כאילו נוצרה על ידי מודל AI.';
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const q=input.value.trim();
+ if(!q)return;
+ document.getElementById('welcome').style.display='none';
+ addMessage(q,'user');
+ input.value='';
+ setTimeout(()=>addMessage(localAnswer(q),'bot'),250);
+});
+</script>
+</body>
+</html>
